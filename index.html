@@ -1,87 +1,229 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff4df">
-<title>Vivi – Laboratorul Descompunerilor</title>
+<meta name="theme-color" content="#fff7e9">
+<title>Laboratorul Descompunerilor</title>
 <style>
-:root{--ink:#26364b;--blue:#318bc5;--red:#e66a58;--gold:#f3b84b;--paper:#fffdf8;--green:#29966a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff5df,#e8f5ff);font:600 16px/1.35 "Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
-button{font:inherit;cursor:pointer;border:0}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #8061b3;outline-offset:3px}
-.app{max-width:1250px;margin:auto;padding:16px}.top{display:flex;align-items:center;gap:12px}.mascot{font-size:58px;filter:drop-shadow(0 5px 3px #0002)}.speech{background:white;border:2px solid #f0dfc1;border-radius:20px;padding:13px 18px;box-shadow:0 6px 20px #26364b12;flex:1}
-h1{font-size:clamp(23px,3vw,34px);color:#315b83;margin:12px 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill,.action{border:2px solid #e8dcc8;background:white;border-radius:13px;padding:9px 14px;font-weight:900;color:var(--ink)}.pill.active{background:#315f91;color:white;border-color:#315f91}.action.primary{background:#29966a;color:white;border-color:#29966a}.action:active,.pill:active{transform:translateY(1px)}
-.status{margin-left:auto;background:#fff;border-radius:12px;padding:9px 13px;font-weight:900}
-.numberbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0}.numberbar strong{font-size:18px}.numberbar input{width:76px;border:2px solid #e7d9c1;border-radius:12px;padding:8px;font-size:20px;font-weight:900;text-align:center}
-.num{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}.num button{width:38px;height:38px;border-radius:11px;background:white;border:2px solid #e6ddce;font-weight:900}.num button.active{background:#ffd47d;border-color:#e4a42e;box-shadow:0 3px 0 #d18d22}
-.stage{background:#ffffffc9;border:2px solid #eadfc9;border-radius:24px;padding:16px;box-shadow:0 10px 26px #26364b12}.target{text-align:center;background:#fff;border:2px solid #e0eaf2;border-radius:18px;padding:10px;margin-bottom:12px}.target small{display:block;color:#6b7b8d;font-weight:800}.target b{font-size:clamp(38px,6vw,58px);color:#e58b16;line-height:1.2}
-.source{min-height:130px;border:2px dashed #e6cfa7;background:#fff9ed;border-radius:18px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-content:center}
-.obj{width:64px;height:64px;flex:0 0 64px;border-radius:17px;background:linear-gradient(145deg,#fff,#eaf2fa);box-shadow:0 6px 12px #20334b20,inset 0 2px 3px white;border:1px solid #dfe8ef;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;transition:.15s;padding:4px}.obj:active{transform:scale(1.08)}.obj svg{width:100%;height:100%;overflow:visible}.obj.selected{outline:4px solid #8965b6;transform:scale(1.06)}
-.instruction{text-align:center;color:#607287;font-size:14px;margin:9px 0 14px}
-.baskets{display:grid;grid-template-columns:1fr 1fr;gap:14px}.basket{min-height:245px;border:3px dashed #eab75d;border-radius:22px;background:linear-gradient(160deg,#fffdf7,#fff0d2);padding:12px;display:flex;flex-direction:column;align-items:center;transition:.15s;box-shadow:0 8px 18px #26364b10}.basket.blue{border-color:#80bde3;background:linear-gradient(160deg,#f8fdff,#e1f3ff)}.basket.over{transform:scale(1.015);box-shadow:0 0 0 5px #f4c76a55}.baskethead{display:flex;justify-content:space-between;width:100%;font-size:18px;font-weight:1000}.count{background:white;border-radius:99px;padding:3px 11px;font-size:20px}.basketvisual{font-size:48px;filter:drop-shadow(0 5px 3px #0002);margin:4px}.contents{width:100%;min-height:90px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-content:flex-start}.contents .obj{width:48px;height:48px;flex-basis:48px;border-radius:13px;cursor:pointer}.equation{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:1000;margin:13px}.equation .left{color:#d65c4c}.equation .right{color:#2686bd}
-.feedback{min-height:48px;text-align:center;font-weight:900;font-size:18px;padding:10px;border-radius:14px;background:#fff;margin-top:12px}.feedback.good{color:#18734d;background:#e8f7ed}.feedback.bad{color:#a64b37;background:#fff0eb}
-.bottom{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.foot{text-align:center;color:#758397;font-size:12px;margin:15px 0 4px}
-@media(max-width:650px){.app{padding:10px}.top{align-items:flex-start}.mascot{font-size:43px}.baskets{gap:8px}.basket{min-height:210px;padding:8px}.obj{width:52px;height:52px;flex-basis:52px}.contents .obj{width:40px;height:40px;flex-basis:40px}.status{margin-left:0}.speech{font-size:14px}}
+:root{
+ --ink:#26384d;--blue:#3675a5;--blue-soft:#eaf6ff;--red:#e46d5d;
+ --gold:#f3bd55;--paper:#fffdf9;--line:#eadfc9;--green:#29966a;
+ --shadow:0 10px 28px rgba(38,56,77,.10)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff7e9 0%,#f4f8f6 52%,#eaf5fc 100%);font:600 16px/1.35 "Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:4px solid #9272c5;outline-offset:3px}
+.app{max-width:1390px;margin:auto;padding:18px 22px 24px}
+.header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:13px;flex:1;min-width:280px}
+.brand-icon{font-size:42px;filter:drop-shadow(0 4px 3px #0002)}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.1;margin:0;color:#315d83;letter-spacing:.3px;text-transform:uppercase}
+.top-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stat,.sound{border:2px solid #e8dfd0;background:#fff;border-radius:999px;padding:9px 14px;box-shadow:0 3px 8px #26384d0b;font-weight:900}
+.sound{width:48px;height:42px;border-radius:14px;font-size:19px}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 10px}
+.pill,.action{border:2px solid #e8dcc8;background:#fff;border-radius:14px;padding:10px 15px;font-weight:900;color:var(--ink);box-shadow:0 3px 7px #26384d0b;transition:.15s}
+.pill{min-width:100px}
+.pill small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.pill.active{background:#356b99;color:#fff;border-color:#356b99}
+.action:hover,.pill:hover,.sound:hover,.num button:hover,.object-choice:hover{transform:translateY(-1px);box-shadow:0 5px 12px #26384d18}
+.action.primary{background:#8060ae;color:#fff;border-color:#8060ae}
+.action:active,.pill:active{transform:translateY(1px)}
+.num{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
+.num button{width:41px;height:41px;border-radius:12px;background:#fff;border:2px solid #e6ddce;font-weight:900;color:var(--ink);box-shadow:0 2px 5px #26384d0a}
+.num button.active{background:#ffd47d;border-color:#e4a42e;box-shadow:0 3px 0 #d18d22}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 13px}
+.object-label{font-weight:900;margin-right:2px}
+.object-choice{width:46px;height:43px;border:2px solid #e6ddce;background:#fff;border-radius:12px;font-size:22px;box-shadow:0 2px 5px #26384d0a}
+.object-choice.active{border-color:#e5a72e;background:#fff3d4;box-shadow:0 0 0 2px #f7d98f}
+.stage{background:#ffffffd9;border:2px solid var(--line);border-radius:25px;padding:15px;box-shadow:var(--shadow)}
+.target{text-align:center;background:linear-gradient(180deg,#fff,#fffdfa);border-radius:18px;padding:10px 12px 12px;margin-bottom:12px}
+.target small{display:block;color:#6b7b8d;font-size:14px;font-weight:800}
+.target b{display:block;font-size:clamp(42px,5vw,68px);color:#356b99;line-height:1.12}
+.instruction-title{text-align:center;font-size:19px;font-weight:900;color:#355b7b;margin:4px 0 5px}
+.instruction{text-align:center;color:#607287;font-size:13px;margin:0 0 12px}
+.source{min-height:145px;border:2px dashed #e6cfa7;background:#fff9ed;border-radius:18px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-content:center;transition:.15s}
+.source.over{background:#fff1d6;border-color:#dfa83e;box-shadow:0 0 0 4px #f4c76a40}
+.obj{width:64px;height:64px;flex:0 0 64px;border-radius:17px;background:linear-gradient(145deg,#fff 5%,#f5f8fb 55%,#e5edf5);box-shadow:0 6px 12px #20334b20,inset 0 2px 3px white;border:1px solid #dfe8ef;display:grid;place-items:center;cursor:grab;touch-action:manipulation;user-select:none;transition:transform .15s,box-shadow .15s;padding:5px}
+.obj:active{transform:scale(1.08)}
+.obj svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 1px #0002)}
+.obj.selected{outline:4px solid #9272c5;transform:scale(1.06)}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px}
+.basket{min-height:250px;border:3px dashed #edbd61;border-radius:22px;background:linear-gradient(160deg,#fffdf8,#fff0d2);padding:12px;display:flex;flex-direction:column;align-items:center;transition:.15s;box-shadow:0 7px 16px #26384d0a}
+.basket.blue{border-color:#83c1e4;background:linear-gradient(160deg,#f8fdff,#e3f4ff)}
+.basket.over{transform:scale(1.01);box-shadow:0 0 0 5px #f4c76a55}
+.baskethead{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:17px;font-weight:1000}
+.count{background:#fff;border-radius:99px;padding:3px 11px;font-size:20px;min-width:34px;text-align:center}
+.basketvisual{font-size:45px;filter:drop-shadow(0 5px 3px #0002);margin:7px 0 3px}
+.contents{width:100%;min-height:100px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-content:flex-start}
+.contents .obj{width:49px;height:49px;flex-basis:49px;border-radius:13px;padding:4px}
+.equation{text-align:center;font-size:clamp(27px,4vw,40px);font-weight:1000;margin:13px}
+.equation .left{color:#d65c4c}.equation .right{color:#2686bd}
+.feedback{min-height:48px;text-align:center;font-weight:900;font-size:17px;padding:11px;border-radius:14px;background:#fff;margin-top:10px}
+.feedback.good{color:#18734d;background:#e8f7ed}.feedback.bad{color:#a64b37;background:#fff0eb}
+.bottom{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.foot{text-align:center;color:#758397;font-size:12px;margin:15px 0 4px}
+@media(max-width:700px){
+ .app{padding:10px}.header{gap:8px}.brand{min-width:0}.brand-icon{font-size:34px}
+ .top-stats{width:100%}.stage{padding:10px}.baskets{gap:8px}
+ .basket{min-height:220px;padding:8px}.obj{width:53px;height:53px;flex-basis:53px}
+ .contents .obj{width:40px;height:40px;flex-basis:40px}
+ .num button{width:36px;height:38px}.source{min-height:120px}
+}
 </style>
 </head>
 <body>
 <div class="app">
- <div class="top"><div class="mascot" aria-hidden="true">🦊</div><div class="speech" id="speech">Salut! Eu sunt Vivi. Mută obiectele în cele două coșuri și descoperă în câte feluri poți descompune numărul!</div></div>
- <h1>Laboratorul Descompunerilor</h1>
+ <header class="header">
+  <div class="brand"><div class="brand-icon" aria-hidden="true">🍎</div><h1>Laboratorul Descompunerilor</h1></div>
+  <div class="top-stats">
+   <span class="stat">⭐ <span id="score">0</span> stele</span>
+   <span class="stat" id="rangeLabel">Intervalul 0–10</span>
+   <button class="sound" id="soundBtn" aria-label="Activează sau dezactivează sunetul" title="Sunet">🔊</button>
+  </div>
+ </header>
+
  <div class="toolbar" aria-label="Intervale numerice">
-  <button class="pill active" data-range="10">0–10</button><button class="pill" data-range="20">11–20</button><button class="pill" data-range="31">21–31</button>
-  <span class="status" id="progress">Descompuneri găsite: 0</span>
+  <button class="pill active" data-range="10">0–10<small>Descompuneri</small></button>
+  <button class="pill" data-range="20">11–20<small>Descompuneri</small></button>
+  <button class="pill" data-range="31">21–31<small>Descompuneri</small></button>
  </div>
- <div class="numberbar"><strong>Numărul de descompus:</strong><input id="numberInput" type="number" min="0" max="10" value="10"><button class="action" id="randomBtn">Alt număr</button><button class="action" id="resetBtn">Reia</button></div>
- <div class="num" id="numbers"></div>
+ <div class="num" id="numbers" aria-label="Alege numărul"></div>
+ <div class="tools">
+  <button class="action primary" id="shareBtn">🧺 Împarte obiectele</button>
+  <button class="action" id="randomBtn">🎯 Găsește descompuneri noi</button>
+  <span class="object-label">Alege obiectele:</span>
+  <button class="object-choice active" data-kind="apple" aria-label="Mere" title="Mere">🍎</button>
+  <button class="object-choice" data-kind="flower" aria-label="Flori" title="Flori">🌼</button>
+  <button class="object-choice" data-kind="star" aria-label="Stele" title="Stele">⭐</button>
+  <button class="object-choice" data-kind="ball" aria-label="Mingi" title="Mingi">⚽</button>
+  <button class="object-choice" data-kind="fish" aria-label="Pești" title="Pești">🐟</button>
+ </div>
+
  <section class="stage">
-  <div class="target"><small>AVEM ÎN TOTAL</small><b id="targetNumber">10</b></div>
+  <div class="target"><small>NUMĂRUL PE CARE ÎL DESCOMPUNEM</small><b id="targetNumber">10</b></div>
+  <div class="instruction-title" id="objectPrompt">🍎 Privește toate obiectele!</div>
+  <div class="instruction">Trage obiectele din această grupă în coșul din stânga sau în cel din dreapta.</div>
   <div class="source" id="source" aria-label="Obiecte disponibile"></div>
-  <div class="instruction">Trage obiectele în coșul roșu sau albastru. Pe tabletă, poți atinge un obiect, apoi coșul dorit.</div>
+  <div class="instruction" id="remaining">Obiecte care așteaptă să fie așezate: 10</div>
   <div class="baskets">
-   <div class="basket" id="basketA" data-bin="a"><div class="baskethead"><span>Coșul roșu</span><span class="count" id="countA">0</span></div><div class="basketvisual">🧺</div><div class="contents" id="contentsA"></div></div>
-   <div class="basket blue" id="basketB" data-bin="b"><div class="baskethead"><span>Coșul albastru</span><span class="count" id="countB">0</span></div><div class="basketvisual">🧺</div><div class="contents" id="contentsB"></div></div>
+   <div class="basket" id="basketA" data-bin="a">
+    <div class="baskethead"><span>🧺 COȘUL A</span><span class="count" id="countA">0</span></div>
+    <div class="basketvisual">🧺</div><div class="contents" id="contentsA"></div>
+   </div>
+   <div class="basket blue" id="basketB" data-bin="b">
+    <div class="baskethead"><span>🧺 COȘUL B</span><span class="count" id="countB">0</span></div>
+    <div class="basketvisual">🧺</div><div class="contents" id="contentsB"></div>
+   </div>
   </div>
   <div class="equation"><span id="eqN">10</span> = <span class="left" id="eqA">0</span> + <span class="right" id="eqB">0</span></div>
-  <div class="feedback" id="feedback" aria-live="polite">Alege un obiect și începe descompunerea!</div>
+  <div class="feedback" id="feedback" aria-live="polite">Alege obiecte și așază-le în cele două coșuri!</div>
  </section>
- <div class="bottom"><button class="action primary" id="checkBtn">Verifică descompunerea</button><button class="action" id="undoBtn">Înapoi la obiecte</button><button class="action" id="nextBtn">Următoarea descompunere</button></div>
- <div class="foot">Vivi – Învăț cu sens. Gândesc cu încredere. Cresc prin descoperire.</div>
+ <div class="bottom">
+  <button class="action primary" id="checkBtn">Verifică descompunerea</button>
+  <button class="action" id="undoBtn">Înapoi la obiecte</button>
+  <button class="action" id="nextBtn">Următoarea descompunere</button>
+ </div>
+ <div class="foot">CRED ÎN EDUCAȚIE · Învăț cu sens. Gândesc cu încredere. Cresc prin descoperire.</div>
 </div>
+
 <script>
 const $=s=>document.querySelector(s);
-let min=0,max=10,n=10,items=[],a=[],b=[],selected=null,found=new Set(),attempts=0;
-const palettes={apple:['#ff5b50','#b91f2d'],orange:['#ffb52e','#e66b18'],pear:['#b6d84a','#639b2b'],flower:['#ff8cc1','#d94d91'],star:['#ffd34d','#e79a19'],ball:['#62b9ee','#277cb7']};
-let kind='apple';
-function svgObject(type,i){let [c1,c2]=palettes[type]||palettes.apple;let body='';
- if(type==='apple')body=`<path d="M32 20 C18 10 5 24 11 43 C17 62 29 59 32 54 C39 61 53 59 58 41 C64 22 47 11 32 20Z" fill="url(#g)"/><path d="M32 20 Q30 9 37 5" stroke="#76502a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 13 Q48 4 52 13 Q44 22 36 13" fill="#55a84b"/><ellipse cx="22" cy="29" rx="5" ry="9" fill="#fff" opacity=".28"/>`;
- else if(type==='orange')body=`<circle cx="32" cy="34" r="24" fill="url(#g)"/><path d="M32 10 Q37 2 44 8" stroke="#659c39" stroke-width="4" fill="none"/><ellipse cx="23" cy="24" rx="6" ry="9" fill="#fff" opacity=".25"/>`;
- else if(type==='pear')body=`<path d="M29 10 C37 6 40 17 36 25 C54 38 53 57 33 58 C12 59 8 42 25 26 C21 19 23 12 29 10Z" fill="url(#g)"/><path d="M34 14 Q34 5 41 4" stroke="#76502a" stroke-width="4" fill="none"/>`;
+let min=0,max=10,n=10,items=[],a=[],b=[],selected=null,found=new Set(),score=0,kind='apple',soundOn=true;
+const palettes={
+ apple:['#ff6b60','#b91f2d'],flower:['#ff9ac8','#d94d91'],star:['#ffe071','#e79a19'],
+ ball:['#71c8f3','#277cb7'],fish:['#72d5df','#238da4']
+};
+const labels={apple:'🍎 mere',flower:'🌼 flori',star:'⭐ stele',ball:'⚽ mingi',fish:'🐟 pești'};
+function svgObject(type,i){
+ const [c1,c2]=palettes[type]||palettes.apple;let body='';
+ if(type==='apple')body=`<path d="M32 20 C18 10 5 24 11 43 C17 62 29 59 32 54 C39 61 53 59 58 41 C64 22 47 11 32 20Z" fill="url(#g)"/><path d="M32 20 Q30 9 37 5" stroke="#76502a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 13 Q48 4 52 13 Q44 22 36 13" fill="#55a84b"/><ellipse cx="22" cy="29" rx="5" ry="9" fill="#fff" opacity=".3"/>`;
  else if(type==='flower')body=`<g fill="${c1}"><circle cx="32" cy="13" r="12"/><circle cx="49" cy="26" r="12"/><circle cx="43" cy="46" r="12"/><circle cx="21" cy="46" r="12"/><circle cx="14" cy="26" r="12"/></g><circle cx="32" cy="31" r="11" fill="#ffd34d"/><path d="M32 42 V60" stroke="#4c9b50" stroke-width="5"/><path d="M32 52 Q18 43 16 53 Q25 61 32 55" fill="#62b65b"/>`;
- else if(type==='star')body=`<path d="M32 5 L39 24 L60 25 L44 38 L50 59 L32 47 L14 59 L20 38 L4 25 L25 24Z" fill="url(#g)"/>`;
- else body=`<circle cx="32" cy="32" r="26" fill="url(#g)"/><path d="M9 22 Q32 35 55 22 M9 42 Q32 29 55 42" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/><path d="M32 6 Q20 32 32 58" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>`;
- return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><g>${body.replaceAll('url(#g)','url(#g'+i+')')}</g></svg>`;
+ else if(type==='star')body=`<path d="M32 5 L39 24 L60 25 L44 38 L50 59 L32 47 L14 59 L20 38 L4 25 L25 24Z" fill="url(#g)" stroke="#d58b13" stroke-width="1.5"/><path d="M27 18 L31 28" stroke="#fff" stroke-width="3" opacity=".6"/>`;
+ else if(type==='ball')body=`<circle cx="32" cy="32" r="26" fill="url(#g)" stroke="#2673a9" stroke-width="1.5"/><path d="M9 22 Q32 35 55 22 M9 42 Q32 29 55 42" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/><path d="M32 6 Q20 32 32 58" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>`;
+ else body=`<path d="M7 32 Q21 10 43 20 Q54 25 59 32 Q43 39 27 44 Q14 43 7 32Z" fill="url(#g)" stroke="#277f91" stroke-width="1.5"/><path d="M8 32 L2 17 L20 24 M8 32 L2 47 L21 40" fill="#f3a64b" stroke="#bd7730" stroke-width="1.5"/><circle cx="43" cy="27" r="2.8" fill="#26384d"/><path d="M25 25 Q32 32 25 39" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>`;
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g${type}${i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><g>${body.replaceAll('url(#g)','url(#g'+type+i+')')}</g></svg>`;
 }
-function makeItem(i){let el=document.createElement('div');el.className='obj';el.draggable=true;el.dataset.id=i;el.innerHTML=svgObject(kind,i);el.setAttribute('role','button');el.setAttribute('aria-label','Obiect '+(i+1));el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));selected=i});el.addEventListener('click',()=>{selected=i;document.querySelectorAll('.obj').forEach(x=>x.classList.toggle('selected',Number(x.dataset.id)===i));$('#speech').textContent='Ai ales un obiect. Acum atinge coșul în care vrei să îl așezi.'});return el}
-function render(){ $('#source').innerHTML='';$('#contentsA').innerHTML='';$('#contentsB').innerHTML='';
+function makeItem(i){
+ const el=document.createElement('div');el.className='obj';el.draggable=true;el.dataset.id=i;el.innerHTML=svgObject(kind,i);
+ el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Obiect '+(i+1));
+ el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));selected=i});
+ el.addEventListener('click',()=>{selected=i;document.querySelectorAll('.obj').forEach(x=>x.classList.toggle('selected',Number(x.dataset.id)===i));$('#feedback').textContent='Ai ales un obiect. Acum atinge coșul în care vrei să îl așezi.'});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
+ return el;
+}
+function render(){
+ $('#source').innerHTML='';$('#contentsA').innerHTML='';$('#contentsB').innerHTML='';
  items.forEach((it,i)=>{if(!a.includes(i)&&!b.includes(i))$('#source').append(makeItem(i))});
  a.forEach(i=>$('#contentsA').append(makeItem(i)));b.forEach(i=>$('#contentsB').append(makeItem(i)));
- $('#countA').textContent=a.length;$('#countB').textContent=b.length;$('#eqN').textContent=n;$('#eqA').textContent=a.length;$('#eqB').textContent=b.length;$('#targetNumber').textContent=n;$('#progress').textContent='Descompuneri găsite: '+found.size;
+ $('#countA').textContent=a.length;$('#countB').textContent=b.length;
+ $('#eqN').textContent=n;$('#eqA').textContent=a.length;$('#eqB').textContent=b.length;$('#targetNumber').textContent=n;
+ $('#remaining').textContent='Obiecte care așteaptă să fie așezate: '+(n-a.length-b.length);
+ $('#score').textContent=score;
 }
-function reset(){items=Array.from({length:n},(_,i)=>i);a=[];b=[];selected=null;attempts=0;$('#feedback').className='feedback';$('#feedback').textContent='Alege un obiect și începe descompunerea!';render()}
-function move(i,bin){if(i===null||i===undefined)return; a=a.filter(x=>x!==i);b=b.filter(x=>x!==i);(bin==='a'?a:b).push(i);selected=null;render()}
-function setNumber(v){n=Math.max(min,Math.min(max,Number(v)||0));$('#numberInput').value=n;document.querySelectorAll('.num button').forEach(x=>x.classList.toggle('active',Number(x.textContent)===n));reset()}
-function buildNumbers(){let box=$('#numbers');box.innerHTML='';for(let i=min;i<=max;i++){let q=document.createElement('button');q.textContent=i;q.classList.toggle('active',i===n);q.onclick=()=>setNumber(i);box.append(q)}$('#numberInput').min=min;$('#numberInput').max=max}
-function setRange(lo,hi,button){min=lo;max=hi;document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===button));n=Math.max(min,Math.min(max,n));buildNumbers();setNumber(n)}
-['basketA','basketB'].forEach(id=>{let el=$('#'+id);el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',()=>el.classList.remove('over'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');let i=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(i))move(i,id==='basketA'?'a':'b')});el.addEventListener('click',()=>{if(selected!==null)move(selected,id==='basketA'?'a':'b')})});
-document.querySelectorAll('[data-range]').forEach(btn=>btn.onclick=()=>{let r=Number(btn.dataset.range);setRange(r===10?0:r===20?11:21,r,btn)});
-$('#numberInput').addEventListener('change',e=>setNumber(e.target.value));
-$('#randomBtn').onclick=()=>setNumber(Math.floor(Math.random()*(max-min+1))+min);
-$('#resetBtn').onclick=reset;
+function reset(){
+ items=Array.from({length:n},(_,i)=>i);a=[];b=[];selected=null;
+ $('#feedback').className='feedback';$('#feedback').textContent='Alege obiecte și așază-le în cele două coșuri!';
+ render();
+}
+function move(i,bin){
+ if(i===null||i===undefined||!Number.isInteger(i)||i<0||i>=n)return;
+ a=a.filter(x=>x!==i);b=b.filter(x=>x!==i);
+ if(bin==='a')a.push(i);else if(bin==='b')b.push(i);
+ selected=null;render();
+}
+function setNumber(v){
+ const value=Number(v);n=Math.max(min,Math.min(max,Number.isFinite(value)?value:min));
+ buildNumbers();$('#numberInput')?.setAttribute('value',n);reset();
+}
+function buildNumbers(){
+ const box=$('#numbers');box.innerHTML='';
+ for(let i=min;i<=max;i++){const q=document.createElement('button');q.textContent=i;q.classList.toggle('active',i===n);q.setAttribute('aria-label','Numărul '+i);q.onclick=()=>setNumber(i);box.append(q)}
+}
+function setRange(lo,hi,button){
+ min=lo;max=hi;n=Math.max(min,Math.min(max,n));
+ document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===button));
+ $('#rangeLabel').textContent='Intervalul '+min+'–'+max;buildNumbers();reset();
+}
+function announce(text){$('#feedback').textContent=text;if(soundOn&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ro-RO';u.rate=1; speechSynthesis.speak(u)}}
+['basketA','basketB'].forEach(id=>{
+ const el=$('#'+id);
+ el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});
+ el.addEventListener('dragleave',()=>el.classList.remove('over'));
+ el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');const i=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(i))move(i,id==='basketA'?'a':'b')});
+ el.addEventListener('click',()=>{if(selected!==null)move(selected,id==='basketA'?'a':'b')});
+});
+$('#source').addEventListener('dragover',e=>{e.preventDefault();$('#source').classList.add('over')});
+$('#source').addEventListener('dragleave',()=>$('#source').classList.remove('over'));
+$('#source').addEventListener('drop',e=>{e.preventDefault();$('#source').classList.remove('over');const i=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(i)){a=a.filter(x=>x!==i);b=b.filter(x=>x!==i);selected=null;render()}});
+document.querySelectorAll('[data-range]').forEach(btn=>btn.onclick=()=>{const r=Number(btn.dataset.range);setRange(r===10?0:r===20?11:21,r,btn)});
+document.querySelectorAll('[data-kind]').forEach(btn=>btn.onclick=()=>{kind=btn.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===btn));$('#objectPrompt').textContent=labels[kind]+' – privește toate obiectele!';reset()});
+$('#randomBtn').onclick=()=>{const candidate=Math.floor(Math.random()*(max-min+1))+min;setNumber(candidate);announce('Ai ales numărul '+candidate+'. Descoperă descompunerile lui!')};
+$('#shareBtn').onclick=()=>announce('Mută obiectele în cele două coșuri. Poți alege câte obiecte dorești în fiecare coș.');
 $('#undoBtn').onclick=()=>{a=[];b=[];selected=null;reset()};
-$('#checkBtn').onclick=()=>{attempts++;let total=a.length+b.length;if(total!==n){$('#feedback').className='feedback bad';$('#feedback').textContent=`Mai sunt ${n-total} obiecte de așezat.`;return}let key=[Math.min(a.length,b.length),Math.max(a.length,b.length)].join('+');found.add(key);$('#feedback').className='feedback good';$('#feedback').textContent=`Foarte bine! ${n} = ${a.length} + ${b.length}. Ai obținut o descompunere corectă!`;$('#progress').textContent='Descompuneri găsite: '+found.size};
-$('#nextBtn').onclick=()=>{let total=a.length+b.length;if(total!==n){$('#feedback').className='feedback bad';$('#feedback').textContent='Așază toate obiectele înainte de a continua.';return}$('#feedback').className='feedback';$('#feedback').textContent='Încearcă o altă descompunere: apasă „Reia” și mută obiectele diferit.';a=[];b=[];selected=null;render()};
+$('#checkBtn').onclick=()=>{
+ const total=a.length+b.length;
+ if(total!==n){$('#feedback').className='feedback bad';announce('Mai ai de așezat '+(n-total)+' obiecte.');return}
+ const key=[Math.min(a.length,b.length),Math.max(a.length,b.length)].join('+');
+ const fresh=!found.has(key);found.add(key);
+ if(fresh)score++;
+ $('#feedback').className='feedback good';
+ announce('Foarte bine! '+n+' = '+a.length+' + '+b.length+'. '+(fresh?'Ai descoperit o descompunere nouă!':'Ai regăsit o descompunere deja descoperită.'));
+ $('#score').textContent=score;
+};
+$('#nextBtn').onclick=()=>{
+ if(a.length+b.length!==n){$('#feedback').className='feedback bad';announce('Așază toate obiectele înainte de a continua.');return}
+ a=[];b=[];selected=null;reset();announce('Încearcă o altă descompunere a numărului '+n+'.');
+};
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;$('#soundBtn').textContent=soundOn?'🔊':'🔇';if(!soundOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
 buildNumbers();reset();
 </script>
 </body>
-</html>
+</html>'''
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Fișier creat: {path} ({path.stat().st_size:,} bytes)")
